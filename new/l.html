@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Surprise Card</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .love-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            margin: 20px auto;
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.3);
+            object-fit: cover;
+        }
+
+        .btn {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 64, 129, 0.3);
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            animation: float 4s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="card" id="card">
+        <h1>❤️ My Dearest Husband ❤️</h1>
+        <p>Do you know how much I love you? Click below to find out!</p>
+        <button class="btn" onclick="showQuestion()">Open Love Message</button>
+    </div>
+
+    <div class="card hidden" id="question">
+        <h1>❓ Are you ready for my love? ❓</h1>
+        <p>Click YES if you love me too! Dhairiyamana aala irundha NO click pani dhan paare 😉</p>
+        <button class="btn" onclick="showLove()">YES! 💕</button>
+        <button class="btn" onclick="showNo()" style="background: #f44336;">No way! 😜</button>
+    </div>
+
+    <div class="card hidden" id="love">
+        <img src="images/img.webp" alt="Romantic Couple" class="love-image">
+        <img src="images/images.jfif" alt="Love Hearts Couple" class="love-image">
+        <h1>💖 I LOVE YOU FOREVER! 💖</h1>
+        <p>You're my everything, my heart, my world. Happy Valentine's Day! Let's make more memories together. 😘</p>
+        <button class="btn" onclick="resetCard()" style="background: #4caf50;">One more time? ❤️</button>
+    </div>
+
+    <div class="card hidden" id="no">
+        <h1>😏 Oh really? 😏</h1>
+        <p>Olunga back poi YES click panu unaku vera optionee ila husband 😉</p>
+        <button class="btn" onclick="backToQuestion()">Back to Question</button>
+    </div>
+
+    <script>
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💖', '💕', '💗', '❤️'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 4 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function showQuestion() {
+            document.getElementById('card').classList.add('hidden');
+            document.getElementById('question').classList.remove('hidden');
+        }
+
+        function showLove() {
+            document.getElementById('question').classList.add('hidden');
+            document.getElementById('love').classList.remove('hidden');
+        }
+
+        function showNo() {
+            document.getElementById('question').classList.add('hidden');
+            document.getElementById('no').classList.remove('hidden');
+        }
+
+        function backToQuestion() {
+            // Hide the "no" card completely and show only the question card
+            document.getElementById('no').classList.add('hidden');
+            document.getElementById('question').classList.remove('hidden');
+        }
+
+        function resetCard() {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            document.getElementById('card').classList.remove('hidden');
+        }
+
+        createHearts();
+    </script>
+</body>
+
+</html>
